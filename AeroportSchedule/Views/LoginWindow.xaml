@@ -1,0 +1,51 @@
+<Window x:Class="AeroportSchedule.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AeroportSchedule.Views"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Title="Вход в систему — Расписание рейсов" Height="540" Width="460"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Background="{StaticResource AppPageBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource AppHeaderBrush}" Padding="24,14">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <materialDesign:PackIcon Kind="AirplaneTakeoff" Style="{StaticResource AppHeaderIcon}"/>
+                    <TextBlock Text="Расписание рейсов аэропорта" Style="{StaticResource AppHeaderTitle}" Margin="14,0,0,0"/>
+                </StackPanel>
+                <TextBlock Text="Вход в информационную систему" Style="{StaticResource AppHeaderSubtitle}" Margin="46,2,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <materialDesign:Card Grid.Row="1" Margin="16" UniformCornerRadius="12" Padding="26,22">
+            <StackPanel>
+                <TextBlock Text="Логин:" Style="{StaticResource AppFieldLabel}"/>
+                <TextBox x:Name="LoginBox" Margin="0,4,0,14" MaxLength="50"/>
+
+                <TextBlock Text="Пароль:" Style="{StaticResource AppFieldLabel}"/>
+                <PasswordBox x:Name="PasswordBox" Margin="0,4,0,18" MaxLength="100"/>
+
+                <Button Click="LoginButton_Click" IsDefault="True"
+                        Style="{StaticResource AppPrimaryButton}" HorizontalAlignment="Left" MinWidth="150">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="Account" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="Войти" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <TextBlock Margin="0,18,0,0" Foreground="{StaticResource AppSubtleBrush}" FontSize="12"
+                           TextWrapping="Wrap"
+                           Text="Демо-доступ:&#x0a;kassa / kassa123 — работник кассы;&#x0a;admin / admin123 — администратор;&#x0a;ceo / ceo123 — генеральный директор."/>
+            </StackPanel>
+        </materialDesign:Card>
+    </Grid>
+</Window>

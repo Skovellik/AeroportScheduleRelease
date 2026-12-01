@@ -1,0 +1,41 @@
+<Window x:Class="AeroportSchedule.Views.ChangeLogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AeroportSchedule.Views"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Title="Журнал изменений" Height="620" Width="1040"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource AppPageBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource AppHeaderBrush}" Padding="24,12">
+            <StackPanel Orientation="Horizontal">
+                <materialDesign:PackIcon Kind="Airport" Style="{StaticResource AppHeaderIcon}"/>
+                <TextBlock Text="Журнал изменений" Style="{StaticResource AppHeaderTitle}" Margin="14,0,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <materialDesign:Card Grid.Row="1" Margin="16,12,16,16" UniformCornerRadius="12" Padding="8">
+            <DataGrid ItemsSource="{Binding Entries}"
+                      AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                      BorderThickness="0" RowHeight="42" FontSize="13">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Время"       Binding="{Binding CreatedAt, StringFormat=dd.MM.yyyy HH:mm:ss}" Width="160"/>
+                    <DataGridTextColumn Header="Пользователь" Binding="{Binding PerformedByName}"  Width="180"/>
+                    <DataGridTextColumn Header="Действие"    Binding="{Binding Action}"             Width="180"/>
+                    <DataGridTextColumn Header="Тип"         Binding="{Binding EntityType}"         Width="80"/>
+                    <DataGridTextColumn Header="ID записи"   Binding="{Binding EntityID}"           Width="90"/>
+                    <DataGridTextColumn Header="Подробности" Binding="{Binding Details}"            Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </materialDesign:Card>
+    </Grid>
+</Window>
